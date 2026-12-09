@@ -1,7 +1,7 @@
 /* Beaver Brigade Offroad · shared site styles
-   Vintage park-service print look: cream paper, forest green ink,
-   burnt orange sun, slab serif type, engraved line art.
-   Colors live in the theme blocks below; everything else reads the variables. */
+   Vintage park-service print look: dark forest night, cream ink,
+   ember orange sun, slab serif type, engraved line art.
+   Colors live in the :root block below; everything else reads the variables. */
 
 @font-face{font-family:"Zilla Slab";src:url(/assets/fonts/zilla-slab-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Zilla Slab";src:url(/assets/fonts/zilla-slab-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
@@ -10,16 +10,9 @@
 @font-face{font-family:"Alfa Slab One";src:url(/assets/fonts/alfa-slab-one-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
 
 /* ---------- Themes ---------- */
-/* Ranger: light cream paper, forest ink, burnt orange (closest to the Est. 2025 sticker) */
-:root,[data-theme="ranger"]{
-  --bg:#f2e8cf;--bg-deep:#e8dbb8;--card:#f8f1de;--card-alt:#efe3c3;
-  --ink:#1f3a2b;--ink-soft:#4b5b48;--muted:#5e6a57;
-  --accent:#b9561f;--accent-ink:#fff8e8;--accent-soft:#e7c9a6;
-  --sun:#c8612a;--line:#1f3a2b;--rule:#b9a982;--shadow:#1f3a2b;
-  --grain-opacity:.07;
-}
 /* Campfire: night version, dark forest with cream ink and ember orange */
-[data-theme="campfire"]{
+/* To try a different palette, change these values only. */
+:root{
   --bg:#111a14;--bg-deep:#0b110d;--card:#18241b;--card-alt:#1e2c21;
   --ink:#f1e6c8;--ink-soft:#d9cfb2;--muted:#b5ad93;
   --accent:#de7a3c;--accent-ink:#150f09;--accent-soft:#4a2e1c;
