@@ -19,6 +19,7 @@
     {% if e.summary %}<p>{{ e.summary }}</p>{% endif %}
     <div class="actions">
       {%- if e.url %}<a class="btn" href="{{ e.url }}">Details</a>{% endif %}
+      {%- if e.facebook %}<a class="btn alt" target="_blank" rel="noopener" href="{{ e.facebook }}">Facebook event</a>{% endif %}
       {%- if e.status != 'cancelled' %}
       <a class="btn alt add-ics" href="/calendar.ics" data-id="{{ e.id }}" data-title="{{ e.title | escape }}" data-loc="{{ e.location | escape }}" data-desc="{{ e.summary | escape }}{% if e.when %} ({{ e.when | escape }}){% endif %}" data-url="{% if e.url %}{{ site.url }}{{ e.url }}{% endif %}">Add to calendar</a>
       <a class="btn alt" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text={{ e.title | url_encode }}&amp;dates={{ e.start | date: '%Y%m%d' }}/{{ last | date: '%s' | plus: 129600 | date: '%Y%m%d' }}&amp;location={{ e.location | url_encode }}&amp;details={{ e.summary | append: ' ' | append: site.url | append: e.url | url_encode }}">Google</a>
