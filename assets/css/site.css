@@ -170,3 +170,15 @@ a.card:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--shadow)}
 /* ---------- Footer ---------- */
 .sitefoot{text-align:center;margin:30px auto 0;padding:20px 20px 34px;max-width:980px;border-top:2px solid var(--line);color:var(--muted);font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.2em}
 .sitefoot .dot{color:var(--accent);margin:0 10px}
+
+/* ---------- Artwork library ---------- */
+.art-blurb{margin:-6px 0 16px;text-align:center;color:var(--muted)}
+.art-collection .empty{text-align:center;color:var(--muted)}
+.art-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px}
+.card.art{padding:16px 16px 18px}
+.art-mat{display:block;border:1px solid var(--rule);border-radius:6px;padding:18px;background:radial-gradient(circle at 50% 45%,var(--accent-soft) 0,var(--bg-deep) 72%)}
+.art-mat img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;filter:drop-shadow(3px 4px 0 var(--shadow));transition:transform .15s}
+.art-mat:hover img{transform:scale(1.03) rotate(-1deg)}
+.card.art h2{font-size:21px;margin:14px 0 4px}
+.card.art .chip{display:table;font-size:11px;margin:6px 0 0}
+.card.art .actions .btn{font-size:13px;padding:9px 12px}
