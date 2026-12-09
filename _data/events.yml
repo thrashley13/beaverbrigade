@@ -27,6 +27,15 @@
 #   status:    optional: "tentative" or "cancelled"
 # ---------------------------------------------------------------
 
+- id: moab-2026
+  title: Moab 2026
+  kind: Trip
+  start: 2026-02-26
+  end: 2026-03-03
+  location: Moab, Utah
+  summary: Last year's Moab run. Trail and road notes from this trip are history, not current conditions.
+  photos: https://photos.app.goo.gl/n7H6YwAMbkj4V4Pw6
+
 - id: spooky-camp-2026
   title: Spooky Camp 2026
   kind: Camp
