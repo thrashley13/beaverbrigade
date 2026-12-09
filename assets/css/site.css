@@ -67,7 +67,8 @@ h3{font-weight:700;font-size:20px}
 .sitenav a:hover{color:var(--accent)}
 .sitenav a[aria-current=page]{color:var(--accent);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 
-@media(max-width:520px){.sitenav{gap:0;padding:0 6px}.sitenav a{letter-spacing:.08em;padding:10px 9px;font-size:13px}}
+@media(max-width:520px){.sitenav{gap:0;padding:0 4px}.sitenav a{letter-spacing:.05em;padding:10px 7px;font-size:13px}}
+@media(max-width:380px){.sitenav{padding:0 2px}.sitenav a{letter-spacing:0;padding:10px 4px;font-size:12px}}
 
 /* ---------- Section titles ---------- */
 .section-title{display:flex;align-items:center;gap:14px;margin:34px 0 16px;font-weight:700;text-transform:uppercase;letter-spacing:.18em;font-size:15px;color:var(--ink)}
