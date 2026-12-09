@@ -4,6 +4,7 @@ intro: "The virtual clubhouse for Beaver Brigade Offroad: trip plans, trail reso
 past_after: 2026-12-13
 ---
 {% assign events = site.data.events | sort: "start" %}
+<a class="newbie" href="/why-beaver-brigade/">New here and confused by the name? Good. <strong>There's a poem ›</strong></a>
 <div class="section-title">On the calendar <a class="more" href="/events/">Full calendar ›</a></div>
 <div class="card coming" id="coming">
 {% for e in events %}{% assign last = e.end | default: e.start %}{% assign m1 = e.start | date: "%m" %}{% assign m2 = last | date: "%m" %}
