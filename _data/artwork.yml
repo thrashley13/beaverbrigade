@@ -6,7 +6,7 @@
 #
 # To add a design:
 #   1. Put the images in assets/artwork/ named after the id:
-#        <id>.webp  web preview, about 560px wide (keeps the page fast)
+#        <id>.webp  web preview, about 640px wide (keeps the page fast)
 #        <id>.png   optional download copy, about 1000px, transparent background
 #      (Or just send the image to Ashley and Claude will size it.)
 #   2. Copy the template at the bottom, fill it in, open a pull request.
@@ -41,6 +41,106 @@
   image: /assets/artwork/est-2025-sticker.webp
   download: /assets/artwork/est-2025-sticker.png
   label: Group favorite
+  designer:
+  date:
+  story:
+
+- id: jolly-roger-beaver
+  name: Beaver Brigade Jolly Roger
+  category: identity
+  image: /assets/artwork/jolly-roger-beaver.webp
+  download: /assets/artwork/jolly-roger-beaver.png
+  label:
+  designer:
+  date:
+  story:
+
+- id: crossed-logs-beaver
+  name: Crossed Logs
+  category: identity
+  image: /assets/artwork/crossed-logs-beaver.webp
+  download: /assets/artwork/crossed-logs-beaver.png
+  label:
+  designer:
+  date:
+  story:
+
+- id: off-road-goggles
+  name: Beaver Brigade Off Road
+  category: identity
+  image: /assets/artwork/off-road-goggles.webp
+  download: /assets/artwork/off-road-goggles.png
+  label:
+  designer:
+  date:
+  story:
+
+- id: dirt-rocks-adventure
+  name: Dirt · Rocks · Adventure
+  category: identity
+  image: /assets/artwork/dirt-rocks-adventure.webp
+  download: /assets/artwork/dirt-rocks-adventure.png
+  label:
+  designer:
+  date:
+  story:
+
+- id: no-beaver-left-behind-patch
+  name: No Beaver Left Behind
+  category: identity
+  image: /assets/artwork/no-beaver-left-behind-patch.webp
+  download: /assets/artwork/no-beaver-left-behind-patch.png
+  label:
+  designer:
+  date:
+  story:
+
+- id: corpsrnr-patch
+  name: CORPSRNR
+  category: identity
+  image: /assets/artwork/corpsrnr-patch.webp
+  download: /assets/artwork/corpsrnr-patch.png
+  label: Personal patch
+  designer:
+  date:
+  story:
+
+- id: crzybvr-patch
+  name: CRZYBVR
+  category: identity
+  image: /assets/artwork/crzybvr-patch.webp
+  download: /assets/artwork/crzybvr-patch.png
+  label: Personal patch
+  designer:
+  date:
+  story:
+
+- id: expo-2026-sedona-patch
+  name: Beaver Brigade Expo 2026 · Sedona, Arizona
+  category: trip
+  image: /assets/artwork/expo-2026-sedona-patch.webp
+  download: /assets/artwork/expo-2026-sedona-patch.png
+  label:
+  designer:
+  date:
+  story:
+
+- id: spooky-campout-2025-patch
+  name: Spooky Campout 2025 · Cold as Hell Edition
+  category: trip
+  image: /assets/artwork/spooky-campout-2025-patch.webp
+  download: /assets/artwork/spooky-campout-2025-patch.png
+  label:
+  designer:
+  date:
+  story:
+
+- id: july-4th-250
+  name: 4th of July 250 · 250 Years of Independence
+  category: trip
+  image: /assets/artwork/july-4th-250.webp
+  download: /assets/artwork/july-4th-250.png
+  label:
   designer:
   date:
   story:
