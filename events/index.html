@@ -6,6 +6,24 @@ description: Beaver Brigade Offroad trips, camps and skills days. Subscribe to k
 <h1>Calendar</h1>
 <p>Trips, camps and skills days. Everything here is also in the Beaver Brigade calendar feed, so you can subscribe once and new events show up on your phone by themselves.</p>
 
+<div class="viewtabs" role="tablist" aria-label="Calendar view">
+  <button type="button" role="tab" id="tab-month" aria-selected="true" aria-controls="view-month">Month</button>
+  <button type="button" role="tab" id="tab-list" aria-selected="false" aria-controls="view-list">List</button>
+</div>
+
+<section id="view-month" role="tabpanel" aria-labelledby="tab-month">
+  <div class="card monthcal">
+    <div class="mc-head">
+      <button type="button" class="btn alt mc-nav" id="mc-prev" aria-label="Previous month">‹</button>
+      <h2 id="mc-title" aria-live="polite"></h2>
+      <button type="button" class="btn alt mc-nav" id="mc-next" aria-label="Next month">›</button>
+    </div>
+    <div class="mc-grid" id="mc-grid"></div>
+    <div class="mc-foot"><button type="button" class="linkish" id="mc-today">Jump to this month</button></div>
+  </div>
+</section>
+
+<section id="view-list" role="tabpanel" aria-labelledby="tab-list" hidden>
 <div class="section-title">Coming up</div>
 <div class="events" id="upcoming">
 {% for e in events %}{% include event-card.html event=e %}{% endfor %}
@@ -14,6 +32,7 @@ description: Beaver Brigade Offroad trips, camps and skills days. Subscribe to k
 
 <div class="section-title" id="past-title" hidden>Been there</div>
 <div class="events" id="past"></div>
+</section>
 
 <div class="section-title">Subscribe</div>
 <div class="card subscribe">
@@ -62,5 +81,69 @@ description: Beaver Brigade Offroad trips, camps and skills days. Subscribe to k
       document.body.appendChild(link);link.click();setTimeout(function(){URL.revokeObjectURL(link.href);link.remove()},500);
     });
   });
+})();
+</script>
+<script id="event-data" type="application/json">[{% for e in events %}{% assign last = e.end | default: e.start %}{"id":{{ e.id | jsonify }},"title":{{ e.title | jsonify }},"kind":{{ e.kind | jsonify }},"start":"{{ e.start | date: '%Y-%m-%d' }}","end":"{{ last | date: '%Y-%m-%d' }}","status":{{ e.status | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
+<script>
+(function(){
+  // Month grid built from the same events.yml data as the list.
+  var events=JSON.parse(document.getElementById('event-data').textContent);
+  var grid=document.getElementById('mc-grid'),title=document.getElementById('mc-title');
+  var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  function key(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+  var today=new Date();today.setHours(0,0,0,0);var todayKey=key(today);
+  // Start on this month, or the month of the next event if nothing is on this month.
+  var view=new Date(today.getFullYear(),today.getMonth(),1);
+  var monthKey=key(view).slice(0,7);
+  var hasThis=events.some(function(e){return e.start.slice(0,7)<=monthKey&&e.end.slice(0,7)>=monthKey});
+  if(!hasThis){var nxt=events.filter(function(e){return e.end>=todayKey})[0];if(nxt)view=new Date(+nxt.start.slice(0,4),+nxt.start.slice(5,7)-1,1);}
+  function render(){
+    title.textContent=MONTHS[view.getMonth()]+' '+view.getFullYear();
+    grid.innerHTML='';
+    DAYS.forEach(function(d){var h=document.createElement('div');h.className='mc-dow';h.textContent=d;grid.appendChild(h)});
+    var first=new Date(view);first.setDate(1-first.getDay());
+    var weeks=Math.ceil((view.getDay()+new Date(view.getFullYear(),view.getMonth()+1,0).getDate())/7);
+    for(var i=0;i<weeks*7;i++){
+      var d=new Date(first.getFullYear(),first.getMonth(),first.getDate()+i),k=key(d);
+      var cell=document.createElement('div');cell.className='mc-day';
+      if(d.getMonth()!==view.getMonth())cell.classList.add('mc-out');
+      if(k===todayKey)cell.classList.add('mc-today');
+      var n=document.createElement('span');n.className='mc-num';n.textContent=d.getDate();cell.appendChild(n);
+      events.forEach(function(e){
+        if(k<e.start||k>e.end)return;
+        var a=document.createElement('a');a.href='#'+e.id;a.className='mc-ev';
+        if(e.end<todayKey)a.classList.add('mc-past');
+        if(e.status==='cancelled')a.classList.add('mc-cancel');
+        if(e.status==='tentative'){a.classList.add('mc-tent');a.title+=' (tentative)'}
+        var startsHere=k===e.start||d.getDay()===0;
+        if(k!==e.start)a.classList.add('mc-cont');
+        if(k!==e.start&&d.getDay()===0)a.classList.add('mc-label');
+        if(k!==e.end&&d.getDay()!==6)a.classList.add('mc-runs');
+        a.textContent=startsHere?e.title:'\u00a0';
+        a.title=e.title+(e.kind?' · '+e.kind:'');
+        a.addEventListener('click',function(ev){ev.preventDefault();show('list');var t=document.getElementById(e.id);if(t){t.scrollIntoView({behavior:'smooth',block:'start'});t.classList.add('flash');setTimeout(function(){t.classList.remove('flash')},1600)}});
+        cell.appendChild(a);
+      });
+      grid.appendChild(cell);
+    }
+  }
+  document.getElementById('mc-prev').onclick=function(){view.setMonth(view.getMonth()-1);render()};
+  document.getElementById('mc-next').onclick=function(){view.setMonth(view.getMonth()+1);render()};
+  document.getElementById('mc-today').onclick=function(){view=new Date(today.getFullYear(),today.getMonth(),1);render()};
+  // Month / List tabs (remembers the last choice on this device).
+  function show(which){
+    ['month','list'].forEach(function(v){
+      document.getElementById('tab-'+v).setAttribute('aria-selected',v===which);
+      document.getElementById('view-'+v).hidden=v!==which;
+    });
+    try{localStorage.setItem('bb-cal-view',which)}catch(e){}
+  }
+  document.getElementById('tab-month').onclick=function(){show('month')};
+  document.getElementById('tab-list').onclick=function(){show('list')};
+  var saved=null;try{saved=localStorage.getItem('bb-cal-view')}catch(e){}
+  if(location.hash&&location.hash.length>1)saved='list';
+  show(saved==='list'?'list':'month');
+  render();
 })();
 </script>
