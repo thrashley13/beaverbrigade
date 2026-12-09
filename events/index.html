@@ -1,0 +1,66 @@
+---
+title: Calendar
+description: Beaver Brigade Offroad trips, camps and skills days. Subscribe to keep them on your phone's calendar.
+---
+{% assign events = site.data.events | sort: "start" %}
+<h1>Calendar</h1>
+<p>Trips, camps and skills days. Everything here is also in the Beaver Brigade calendar feed, so you can subscribe once and new events show up on your phone by themselves.</p>
+
+<div class="section-title">Coming up</div>
+<div class="events" id="upcoming">
+{% for e in events %}{% include event-card.html event=e %}{% endfor %}
+</div>
+<p class="empty" id="none-upcoming" hidden>Nothing on the books yet. Watch the Facebook group, something's always brewing.</p>
+
+<div class="section-title" id="past-title" hidden>Been there</div>
+<div class="events" id="past"></div>
+
+<div class="section-title">Subscribe</div>
+<div class="card subscribe">
+  <h2>Put Brigade events on your phone</h2>
+  <p>Subscribing adds a "Beaver Brigade" calendar that updates itself when events are added or changed here. Unsubscribe any time by deleting that calendar.</p>
+  <a class="btn" href="webcal://beaverbrigadeoffroad.com/calendar.ics">iPhone, Mac &amp; Outlook</a>
+  <a class="btn alt" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/r?cid=webcal://beaverbrigadeoffroad.com/calendar.ics">Google Calendar</a>
+  <p class="small">Android: tap Google Calendar above on a computer, or add this link under Settings › Add calendar › From URL: <code>https://beaverbrigadeoffroad.com/calendar.ics</code>. Google checks for updates every several hours, so new events can take most of a day to appear there. Apple is quicker.</p>
+</div>
+
+<div class="card" style="margin-top:22px">
+  <h2>Got an event?</h2>
+  <p>Post it in the Facebook group or send it to Ashley. Once it's confirmed it goes on the calendar. Meetup spots and camp locations stay in the Facebook group, not here, since this site is public.</p>
+</div>
+
+<script>
+(function(){
+  // Sort events into "Coming up" and "Been there" based on today's date.
+  var today=new Date();today.setHours(0,0,0,0);
+  var up=document.getElementById('upcoming'),past=document.getElementById('past');
+  var cards=[].slice.call(up.querySelectorAll('.event'));
+  cards.forEach(function(c){
+    var end=new Date(c.dataset.end+'T00:00:00');
+    if(end<today){c.classList.add('is-over','past');c.querySelectorAll('.add-ics,.actions a[href*="calendar.google"]').forEach(function(a){a.remove()});past.insertBefore(c,past.firstChild);}
+  });
+  document.getElementById('past-title').hidden=!past.children.length;
+  document.getElementById('none-upcoming').hidden=!!up.children.length;
+
+  // "Add to calendar" downloads a one-event .ics file (all-day event).
+  function d(s){return s.replace(/-/g,'')}
+  function nextDay(s){var t=new Date(s+'T12:00:00');t.setDate(t.getDate()+1);return t.toISOString().slice(0,10).replace(/-/g,'')}
+  function esc(s){return (s||'').replace(/\\/g,'\\\\').replace(/;/g,'\;').replace(/,/g,'\\,').replace(/\n/g,'\\n')}
+  document.querySelectorAll('.add-ics').forEach(function(a){
+    a.addEventListener('click',function(ev){
+      if(!window.Blob)return; // falls back to the full feed link
+      ev.preventDefault();
+      var c=a.closest('.event'),stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+      var lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Beaver Brigade Offroad//Calendar//EN','METHOD:PUBLISH','BEGIN:VEVENT',
+        'UID:'+a.dataset.id+'@beaverbrigadeoffroad.com','DTSTAMP:'+stamp,
+        'DTSTART;VALUE=DATE:'+d(c.dataset.start),'DTEND;VALUE=DATE:'+nextDay(c.dataset.end),
+        'SUMMARY:'+esc(a.dataset.title),'LOCATION:'+esc(a.dataset.loc),
+        'DESCRIPTION:'+esc(a.dataset.desc+(a.dataset.url?'\n'+a.dataset.url:'')),
+        a.dataset.url?'URL:'+a.dataset.url:'','END:VEVENT','END:VCALENDAR'].filter(Boolean);
+      var blob=new Blob([lines.join('\r\n')+'\r\n'],{type:'text/calendar'});
+      var link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download=a.dataset.id+'.ics';
+      document.body.appendChild(link);link.click();setTimeout(function(){URL.revokeObjectURL(link.href);link.remove()},500);
+    });
+  });
+})();
+</script>

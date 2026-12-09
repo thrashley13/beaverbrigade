@@ -1,0 +1,28 @@
+{%- assign e = include.event -%}
+{%- assign last = e.end | default: e.start -%}
+{%- assign multi = false -%}{%- if e.end and e.end != e.start -%}{%- assign multi = true -%}{%- endif -%}
+<article class="card event{% if e.status == 'cancelled' %} past{% endif %}" id="{{ e.id }}" data-end="{{ last | date: '%Y-%m-%d' }}" data-start="{{ e.start | date: '%Y-%m-%d' }}">
+  <div class="stub" aria-hidden="true">
+    <span class="m">{{ e.start | date: "%b" }}</span>
+    <span class="d">{{ e.start | date: "%-d" }}</span>
+    <span class="y">{{ e.start | date: "%Y" }}</span>
+    {%- if multi %}<span class="thru">thru {{ last | date: "%b %-d" }}</span>{% endif %}
+  </div>
+  <div>
+    <span class="tag">{{ e.kind }}</span>{% if e.status %}<span class="chip">{{ e.status }}</span>{% endif %}
+    <h2>{% if e.url %}<a href="{{ e.url }}">{{ e.title }}</a>{% else %}{{ e.title }}{% endif %}</h2>
+    <div class="meta">
+      <span>{% if multi %}{{ e.start | date: "%a, %b %-d" }} – {{ last | date: "%a, %b %-d, %Y" }}{% else %}{{ e.start | date: "%A, %B %-d, %Y" }}{% endif %}</span>
+      {%- if e.when %}<span>{{ e.when }}</span>{% endif %}
+      {%- if e.location %}<span>{{ e.location }}</span>{% endif %}
+    </div>
+    {% if e.summary %}<p>{{ e.summary }}</p>{% endif %}
+    <div class="actions">
+      {%- if e.url %}<a class="btn" href="{{ e.url }}">Details</a>{% endif %}
+      {%- if e.status != 'cancelled' %}
+      <a class="btn alt add-ics" href="/calendar.ics" data-id="{{ e.id }}" data-title="{{ e.title | escape }}" data-loc="{{ e.location | escape }}" data-desc="{{ e.summary | escape }}{% if e.when %} ({{ e.when | escape }}){% endif %}" data-url="{% if e.url %}{{ site.url }}{{ e.url }}{% endif %}">Add to calendar</a>
+      <a class="btn alt" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text={{ e.title | url_encode }}&amp;dates={{ e.start | date: '%Y%m%d' }}/{{ last | date: '%s' | plus: 129600 | date: '%Y%m%d' }}&amp;location={{ e.location | url_encode }}&amp;details={{ e.summary | append: ' ' | append: site.url | append: e.url | url_encode }}">Google</a>
+      {%- endif %}
+    </div>
+  </div>
+</article>

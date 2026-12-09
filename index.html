@@ -1,2 +1,64 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Beaver Brigade Offroad</title><style>
-:root{--bg:#0b0a08;--card:#17140f;--ink:#fff5d7;--muted:#c9bfa6;--gold:#e2b65f;--gold2:#9f6b22;--line:#3d3322}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#2b2112 0,#0b0a08 38%);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif}main{max-width:980px;margin:auto;padding:32px 20px 48px}.brand{text-align:center}.logo{width:min(310px,70vw);aspect-ratio:1;object-fit:contain;border-radius:50%;mix-blend-mode:screen}.eyebrow{color:var(--gold);font-weight:850;font-size:13px;text-transform:uppercase;letter-spacing:.14em;margin-top:10px}h1{font-size:clamp(38px,7vw,66px);line-height:.95;margin:10px 0 12px;text-transform:uppercase;letter-spacing:.02em}p{color:var(--muted);line-height:1.55}.intro{max-width:620px;margin:0 auto}.rule{height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:28px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.card{display:block;text-decoration:none;color:var(--ink);background:linear-gradient(145deg,#1c1811,#12100c);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 10px 30px #0005}.card:hover{border-color:var(--gold);transform:translateY(-1px)}.tag{color:var(--gold);font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.1em}h2{margin:7px 0 6px;font-size:23px}.trip{border-top:4px solid var(--gold)}.upcoming:hover{border-color:var(--line);transform:none}.past{border-top:4px solid var(--gold2)}.past .tag{color:var(--muted)}.skill{border-top:4px solid var(--gold)}.card h2 a{color:var(--ink);text-decoration:none}.card .btn{display:inline-block;background:var(--gold);color:#17130d;text-decoration:none;font-weight:800;padding:11px 14px;border-radius:12px;margin:4px 8px 0 0}.card .btn.alt{background:none;color:var(--gold);border:1px solid var(--gold)}.when-past{display:none}.is-past .when-past{display:block}.is-past .when-upcoming{display:none}.is-past .skill{order:9;border-top-color:var(--gold2)}footer{text-align:center;margin-top:44px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:13px}</style></head><body><main><section class="brand"><img class="logo" src="beaver-brigade-circle.png" alt="Beaver Brigade Offroad logo"><div class="eyebrow">Trails · Camps · Skills · Shenanigans</div><h1>Beaver Brigade</h1><p class="intro">The virtual clubhouse for Beaver Brigade Offroad — trip plans, trail resources, radio setup, artwork and the stuff worth remembering after the dust settles.</p></section><div class="rule"></div><div class="grid"><div class="card skill"><div class="tag when-upcoming">This Saturday · Dec 12, 2026 · Skills day</div><div class="tag when-past">Past skills day · Dec 12, 2026</div><h2><a href="events/recovery-practice-2026-12-12/">Recovery Practice</a></h2><p class="when-upcoming">Beginner vehicle recovery field lab. Location is still being set: check the Facebook group event for the latest location and time.</p><p class="when-past">Beginner vehicle recovery field lab. The Recovery Basics field guide stays here as a reference.</p><a class="btn" href="resources/recovery/beaver-recovery-basics.pdf">Recovery Basics PDF</a><a class="btn alt" href="events/recovery-practice-2026-12-12/">Event details</a></div><div class="card trip upcoming"><div class="tag">Next outing · Feb 25–Mar 2, 2027</div><h2>Moab 2027</h2><p>Trip hub coming soon. Plans, route and camp details will be posted here once they're locked in.</p></div><a class="card past" href="trips/joshua-tree-2026/"><div class="tag">Past outing · Oct 9–11, 2026 · Archived</div><h2>Spooky Camp 2026</h2><p>Joshua Tree + Big Bear. The original driver hub is preserved as a historical record: convoy plan, night-sky options and the Gold Fever Trail guide. Route and road notes reflect planning at the time, not current conditions.</p></a><a class="card" href="radio/"><div class="tag">Trail resource</div><h2>Radio Guide</h2><p>Primary and backup Beaver Brigade channels plus Jeff's complete radio reference.</p></a><a class="card" href="artwork/"><div class="tag">Club archive</div><h2>Artwork</h2><p>Logos, trip patches, stickers and the growing Beaver Brigade merit-badge collection.</p></a></div><footer>BEAVER BRIGADE OFFROAD · BUILT FOR THE TRAIL</footer></main><script>/* After Dec 12, 2026, show the "past" wording on the recovery practice card. */if(new Date()>=new Date(2026,11,13))document.body.classList.add('is-past');</script></body></html>
+---
+hero: true
+intro: "The virtual clubhouse for Beaver Brigade Offroad: trip plans, trail resources, radio setup, artwork and the stuff worth remembering after the dust settles."
+past_after: 2026-12-13
+---
+{% assign events = site.data.events | sort: "start" %}
+<div class="section-title">On the calendar <a class="more" href="/events/">Full calendar ›</a></div>
+<div class="card coming" id="coming">
+{% for e in events %}{% assign last = e.end | default: e.start %}{% assign m1 = e.start | date: "%m" %}{% assign m2 = last | date: "%m" %}
+  <a class="row" href="/events/#{{ e.id }}" data-end="{{ last | date: '%Y-%m-%d' }}">
+    <span class="when">{% if e.end and e.end != e.start %}{{ e.start | date: "%b %-d" }}–{% if m1 == m2 %}{{ last | date: "%-d" }}{% else %}{{ last | date: "%b %-d" }}{% endif %}{% else %}{{ e.start | date: "%a %b %-d" }}{% endif %}</span>
+    <span class="what">{{ e.title }}<small>{{ e.kind }}{% if e.location %} · {{ e.location }}{% endif %}</small></span>
+  </a>
+{% endfor %}
+  <p class="empty" id="coming-none" hidden>Nothing on the books yet. Check the Facebook group.</p>
+</div>
+
+<div class="section-title">Around the clubhouse</div>
+<div class="grid">
+  <div class="card featured skill">
+    <div class="tag when-upcoming">This Saturday · Dec 12, 2026 · Skills day</div>
+    <div class="tag when-past">Past skills day · Dec 12, 2026</div>
+    <h2><a href="/events/recovery-practice-2026-12-12/">Recovery Practice</a></h2>
+    <p class="when-upcoming">Beginner vehicle recovery field lab. Location is still being set: check the Facebook group event for the latest location and time.</p>
+    <p class="when-past">Beginner vehicle recovery field lab. The Recovery Basics field guide stays here as a reference.</p>
+    <a class="btn" href="/resources/recovery/beaver-recovery-basics.pdf">Recovery Basics PDF</a>
+    <a class="btn alt" href="/events/recovery-practice-2026-12-12/">Event details</a>
+  </div>
+  <div class="card trip">
+    <div class="tag">Next outing · Feb 25–Mar 2, 2027</div>
+    <h2>Moab 2027</h2>
+    <p>Trip hub coming soon. Plans, route and camp details will be posted here once they're locked in.</p>
+  </div>
+  <a class="card past" href="/trips/joshua-tree-2026/">
+    <div class="tag">Past outing · Oct 9–11, 2026 · Archived</div>
+    <h2>Spooky Camp 2026</h2>
+    <p>Joshua Tree + Big Bear. The original driver hub is preserved as a historical record: convoy plan, night-sky options and the Gold Fever Trail guide. Route and road notes reflect planning at the time, not current conditions.</p>
+  </a>
+  <a class="card" href="/radio/">
+    <div class="tag">Trail resource</div>
+    <h2>Radio Guide</h2>
+    <p>Primary and backup Beaver Brigade channels plus Jeff's complete radio reference.</p>
+  </a>
+  <a class="card" href="/artwork/">
+    <div class="tag">Club archive</div>
+    <h2>Artwork</h2>
+    <p>Logos, trip patches, stickers and the growing Beaver Brigade merit-badge collection.</p>
+  </a>
+  <a class="card" href="/events/">
+    <div class="tag">Calendar</div>
+    <h2>Brigade Calendar</h2>
+    <p>Every trip, camp and skills day in one place. Subscribe once and new events land on your phone by themselves.</p>
+  </a>
+</div>
+<script>
+(function(){
+  // Hide finished events from the homepage list; show at most 3.
+  var today=new Date();today.setHours(0,0,0,0);var shown=0;
+  document.querySelectorAll('#coming .row').forEach(function(r){
+    if(new Date(r.dataset.end+'T00:00:00')<today||shown>=3){r.remove()}else{shown++}
+  });
+  document.getElementById('coming-none').hidden=shown>0;
+})();
+</script>
