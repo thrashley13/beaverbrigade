@@ -21,6 +21,7 @@
 #   location:  general place, or "TBD"
 #   summary:   one or two sentences
 #   url:       optional link to the event or trip page on this site
+#   facebook:  optional link to the Facebook group event
 #   status:    optional: "tentative" or "cancelled"
 # ---------------------------------------------------------------
 
@@ -41,6 +42,7 @@
   location: TBD, check the Facebook group event
   summary: Beginner vehicle recovery field lab. Bring gloves, eye protection and suitable footwear.
   url: /events/recovery-practice-2026-12-12/
+  facebook: https://facebook.com/events/s/go-get-stuck-unstuck-recovery-/1448393040585553/
 
 - id: moab-2027
   title: Moab 2027
@@ -60,3 +62,4 @@
 #   location:
 #   summary:
 #   url:
+#   facebook:

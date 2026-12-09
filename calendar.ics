@@ -19,7 +19,7 @@ DTSTART;VALUE=DATE:{{ e.start | date: "%Y%m%d" }}
 DTEND;VALUE=DATE:{{ last | date: "%s" | plus: 129600 | date: "%Y%m%d" }}
 SUMMARY:{{ e.title | replace: "\", "\\" | replace: ",", "\," | replace: ";", "\;" }}
 {% if e.location %}LOCATION:{{ e.location | replace: "\", "\\" | replace: ",", "\," | replace: ";", "\;" }}
-{% endif %}DESCRIPTION:{% if e.kind %}{{ e.kind | replace: "\", "\\" | replace: ",", "\," | replace: ";", "\;" }}. {% endif %}{% if e.when %}{{ e.when | replace: "\", "\\" | replace: ",", "\," | replace: ";", "\;" }}. {% endif %}{{ e.summary | replace: "\", "\\" | replace: ",", "\," | replace: ";", "\;" }}{% if e.url %}\n{{ site.url }}{{ e.url }}{% endif %}
+{% endif %}DESCRIPTION:{% if e.kind %}{{ e.kind | replace: "\", "\\" | replace: ",", "\," | replace: ";", "\;" }}. {% endif %}{% if e.when %}{{ e.when | replace: "\", "\\" | replace: ",", "\," | replace: ";", "\;" }}. {% endif %}{{ e.summary | replace: "\", "\\" | replace: ",", "\," | replace: ";", "\;" }}{% if e.url %}\n{{ site.url }}{{ e.url }}{% endif %}{% if e.facebook %}\nFacebook event: {{ e.facebook }}{% endif %}
 {% if e.url %}URL:{{ site.url }}{{ e.url }}
 {% endif %}STATUS:{% if e.status == "cancelled" %}CANCELLED{% elsif e.status == "tentative" %}TENTATIVE{% else %}CONFIRMED{% endif %}
 TRANSP:TRANSPARENT
