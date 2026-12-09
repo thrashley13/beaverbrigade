@@ -22,6 +22,8 @@
 #   summary:   one or two sentences
 #   url:       optional link to the event or trip page on this site
 #   facebook:  optional link to the Facebook group event
+#   photos:    optional link to the trip's shared photo album (e.g. a Google
+#              Photos shared album). Anyone with the link can see the album.
 #   status:    optional: "tentative" or "cancelled"
 # ---------------------------------------------------------------
 
@@ -91,3 +93,4 @@
 #   summary:
 #   url:
 #   facebook:
+#   photos:

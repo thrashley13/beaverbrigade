@@ -1,0 +1,9 @@
+{%- comment -%} Shows a "Trip photos" card on an event or trip page when its entry in _data/events.yml has a photos link. Use: {% include event-photos.html id="event-id" %} {%- endcomment -%}
+{%- assign ev = site.data.events | where: "id", include.id | first -%}
+{%- if ev.photos -%}
+<div class="card photos-card">
+  <h2>📷 Trip photos</h2>
+  <p>The shared album from {{ ev.title }}. Add yours there too.</p>
+  <a class="btn block" href="{{ ev.photos }}" target="_blank" rel="noopener">Open the photo album</a>
+</div>
+{%- endif -%}
