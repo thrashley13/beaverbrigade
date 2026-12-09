@@ -27,7 +27,8 @@
 #   category:  identity, trip or merit
 #   image:     path to the web preview
 #   download:  optional path to a print/download copy
-#   label:     optional short note shown as a chip, e.g. "Group favorite"
+#   label:     optional short note shown as a chip, e.g. "Group favorite",
+#              "Personal patch" or "Concept" (an idea, not made or earned yet)
 #   trip:      optional link to the trip or event page on this site
 #   trip_name: optional name shown for that link
 #   designer:  optional credit. Leave blank rather than guess.
@@ -141,6 +142,66 @@
   image: /assets/artwork/july-4th-250.webp
   download: /assets/artwork/july-4th-250.png
   label:
+  designer:
+  date:
+  story:
+
+- id: adventure-is-calling
+  name: Adventure Is Calling · Get Outside and Drive
+  category: identity
+  image: /assets/artwork/adventure-is-calling.webp
+  download: /assets/artwork/adventure-is-calling.png
+  label:
+  designer:
+  date:
+  story:
+
+- id: 35s-and-zip-ties
+  name: 35's and Zip Ties
+  category: identity
+  image: /assets/artwork/35s-and-zip-ties.webp
+  download: /assets/artwork/35s-and-zip-ties.png
+  label:
+  designer:
+  date:
+  story:
+
+- id: camp-rnr-patch
+  name: Camp RNR
+  category: identity
+  image: /assets/artwork/camp-rnr-patch.webp
+  download: /assets/artwork/camp-rnr-patch.png
+  label: Personal patch
+  designer:
+  date:
+  story:
+
+- id: acid-patch
+  name: ACID · Because I've Got Shit To Do
+  category: identity
+  image: /assets/artwork/acid-patch.webp
+  download: /assets/artwork/acid-patch.png
+  label: Personal patch
+  designer:
+  date:
+  story:
+
+- id: campfire-merit-badge
+  name: Campfire
+  category: merit
+  image: /assets/artwork/campfire-merit-badge.webp
+  download: /assets/artwork/campfire-merit-badge.png
+  label:
+  designer:
+  date:
+  story:
+
+- id: found-it-the-hard-way
+  name: Found It the Hard Way
+  category: merit
+  image: /assets/artwork/found-it-the-hard-way.webp
+  download: /assets/artwork/found-it-the-hard-way.png
+  label: Concept
   designer:
   date:
   story:
