@@ -4,10 +4,53 @@ description: The poem that explains the Beaver Brigade Offroad name, for everyon
 main_class: narrow
 # The poem lives here so it can be fixed without touching the page markup.
 # Keep the line breaks exactly as written. A blank line starts a new verse.
-poem_title: "POEM TITLE"
-poem_credit: "CREDIT"
+poem_title: "How We Got the Name"
+poem_credit: "— Ashley Adams"
 poem: |
-  POEM TEXT GOES HERE
+  It started one day ‘round a campfire glow,
+  Engines cooling, laughter low,
+  We spoke of scouts with badges bright—
+  Of Eagle wings, and skills for life.
+
+  “Funny,” we said, how boys are taught
+  To build a fire and tie a knot—
+  While most of us learned other trades,
+  And missed the outdoor skills we crave.
+
+  So we dreamed aloud with dusty pride,
+  Under desert stars and 4Runners’ light,
+  Of earning badges we never got,
+  For skills we want—there are a lot.
+
+  One friend, an Eagle, smiled and said,
+  “I’ll teach you all each skill I had.”
+  We grinned and joked but hearts agreed—
+  Adventure’s best when all can lead.
+
+  Then from the back, the joker chimed,
+  With perfect timing, tone, and rhyme:
+  “We’ll call ourselves the Beaver Brigade!”
+  In chaos and laughter, names were made.
+
+  From that night forth, the code was clear:
+  “No beaver will be left behind us here!”
+  When one falls short or runs behind,
+  The rest roll up, with grit combined.
+
+  We wrench and weld where few prevail,
+  We air down tires and crawl through trails.
+  We build, we fix, we laugh, we trade—
+  That’s the creed of the Beaver Brigade.
+
+  And when the dust settles, gear’s put away,
+  We toast to lessons learned that day—
+  That grit and grace make quite a team,
+  Of builders, doers, and all who dream.
+
+  So here’s to the crew, the call we’ve made—
+  Strong hearts, soft laughs, unafraid.
+  May every trail and storm we brave
+  Bear the mark of the Beaver Brigade.
 ---
 <div class="stack">
 <div class="tag" style="margin-top:6px">Club lore · For the newcomers</div>
@@ -20,7 +63,8 @@ poem: |
   <div class="poem">
   {% assign verses = page.poem | strip | split: "
 
-" %}{% for v in verses %}<p>{{ v | strip | escape | newline_to_br }}</p>{% endfor %}
+" %}{% for v in verses %}<p><span>{{ v | strip | escape | replace: "
+", "</span><span>" }}</span></p>{% endfor %}
   </div>
   <figcaption>{{ page.poem_credit }}</figcaption>
 </figure>
