@@ -1,0 +1,18 @@
+{%- assign a = include.art -%}
+<article class="card art" id="{{ a.id }}">
+  <a class="art-mat" href="{{ a.download | default: a.image }}" target="_blank" rel="noopener" aria-label="Open full size: {{ a.name | escape }}">
+    <img src="{{ a.image }}" alt="{{ a.name | escape }}" loading="lazy" decoding="async">
+  </a>
+  <h2>{{ a.name }}{% if a.label %}<span class="chip">{{ a.label }}</span>{% endif %}</h2>
+  {%- if a.designer or a.date or a.trip %}
+  <div class="meta small">
+    {%- if a.designer %}<span>Design: {{ a.designer }}</span>{% endif %}
+    {%- if a.date %}<span>{{ a.date }}</span>{% endif %}
+    {%- if a.trip %}<span><a href="{{ a.trip }}">{{ a.trip_name | default: "Trip page" }}</a></span>{% endif %}
+  </div>
+  {%- endif %}
+  {% if a.story %}<p>{{ a.story }}</p>{% endif %}
+  {%- if a.download %}
+  <div class="actions"><a class="btn alt" href="{{ a.download }}" download>Download PNG</a></div>
+  {%- endif %}
+</article>

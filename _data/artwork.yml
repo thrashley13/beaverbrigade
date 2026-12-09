@@ -1,0 +1,59 @@
+# Beaver Brigade artwork library
+# ---------------------------------------------------------------
+# This one file drives the Artwork page (/artwork/). Each design is one
+# entry. Order inside a collection: newest first is nice, but the page
+# shows them in the order they appear here.
+#
+# To add a design:
+#   1. Put the images in assets/artwork/ named after the id:
+#        <id>.webp  web preview, about 560px wide (keeps the page fast)
+#        <id>.png   optional download copy, about 1000px, transparent background
+#      (Or just send the image to Ashley and Claude will size it.)
+#   2. Copy the template at the bottom, fill it in, open a pull request.
+#
+# Collections (category:), kept separate on purpose:
+#   identity  Club Identity & Stickers (club marks, stickers, shirts)
+#   trip      Trip & Event Patches (one design per trip or event)
+#   merit     Merit Badges (earned for doing something, see the story)
+#
+# The repo and the site are PUBLIC. Anything with a download: file can be
+# saved and printed by anyone who finds the page. Leave download: out to
+# show a preview only (a screenshot is still possible, but there is no
+# print-ready file to grab).
+#
+# Fields
+#   id:        short-unique-slug, also the image file name and the page anchor
+#   name:      what the group calls it
+#   category:  identity, trip or merit
+#   image:     path to the web preview
+#   download:  optional path to a print/download copy
+#   label:     optional short note shown as a chip, e.g. "Group favorite"
+#   trip:      optional link to the trip or event page on this site
+#   trip_name: optional name shown for that link
+#   designer:  optional credit. Leave blank rather than guess.
+#   date:      optional, when it was made or first used (e.g. 2026-10 or 2026)
+#   story:     optional, a sentence or two. Leave blank rather than invent.
+# ---------------------------------------------------------------
+
+- id: est-2025-sticker
+  name: Beaver Brigade · Est. 2025
+  category: identity
+  image: /assets/artwork/est-2025-sticker.webp
+  download: /assets/artwork/est-2025-sticker.png
+  label: Group favorite
+  designer:
+  date:
+  story:
+
+# ---------- Template (copy below this line, remove the leading "# ") ----------
+# - id: spooky-camp-2026-patch
+#   name: Spooky Camp 2026
+#   category: trip
+#   image: /assets/artwork/spooky-camp-2026-patch.webp
+#   download: /assets/artwork/spooky-camp-2026-patch.png
+#   label:
+#   trip: /trips/joshua-tree-2026/
+#   trip_name: Spooky Camp 2026
+#   designer:
+#   date:
+#   story:

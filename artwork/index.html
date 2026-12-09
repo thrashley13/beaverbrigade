@@ -1,13 +1,25 @@
 ---
 title: Artwork
-description: Beaver Brigade patch, sticker and merchandise artwork library.
-main_class: narrow
+description: Beaver Brigade stickers, trip patches and merit badges.
 ---
+{% assign art = site.data.artwork %}
 <h1>Artwork</h1>
-<p>Master library for Beaver Brigade patch, sticker and merchandise artwork.</p>
-<div class="stack">
-<div class="card">
-  <h2>Artwork library is ready</h2>
-  <p>Design previews and production files will appear here as they are added. Each design can keep its transparent PNG, vector/print file and alternate versions together.</p>
-</div>
-</div>
+<p>The Beaver Brigade's stickers, trip patches and merit badges, all in one place. Tap a design to see it full size.</p>
+<p class="small">Got a design, or a better story behind one of these? Send it to Ashley and it'll go up here.</p>
+
+{% assign sections = "identity|Club Identity & Stickers|Club marks, stickers and the things we slap on rigs and coolers.;trip|Trip & Event Patches|One design per trip or event, so every trip leaves a mark.;merit|Merit Badges|Earned, not bought. The story is half the badge." | split: ";" %}
+{% for s in sections %}
+{% assign parts = s | split: "|" %}
+{% assign items = art | where: "category", parts[0] %}
+<section class="art-collection" id="{{ parts[0] }}">
+  <div class="section-title">{{ parts[1] | escape }}</div>
+  <p class="small art-blurb">{{ parts[2] }}</p>
+  {% if items.size > 0 %}
+  <div class="art-grid">
+  {% for a in items %}{% include art-card.html art=a %}{% endfor %}
+  </div>
+  {% else %}
+  <p class="empty">Nothing here yet.</p>
+  {% endif %}
+</section>
+{% endfor %}
