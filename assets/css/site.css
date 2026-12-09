@@ -159,6 +159,9 @@ a.card:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--shadow)}
 .mc-ev.mc-past{background:var(--muted);color:var(--bg)}
 .mc-ev.mc-tent{background:repeating-linear-gradient(135deg,var(--accent) 0 8px,var(--accent-soft) 8px 11px)}
 .mc-ev.mc-cancel{text-decoration:line-through;opacity:.7}
+.mc-day.mc-avail{background:rgba(141,181,128,.09)}
+.mc-dot{color:#8db580;font-size:9px;margin-left:4px;vertical-align:2px;cursor:help}
+.mc-legend{margin-top:10px;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 16px}
 .mc-foot{text-align:right;margin-top:10px}
 .linkish{background:none;border:0;padding:0;font:600 15px "Zilla Slab",Georgia,serif;color:var(--accent);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .event.flash{outline:3px solid var(--accent);outline-offset:3px}
