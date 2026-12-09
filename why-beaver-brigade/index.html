@@ -1,0 +1,33 @@
+---
+title: Why "Beaver Brigade"?
+description: The poem that explains the Beaver Brigade Offroad name, for everyone who has ever made that face when they heard it.
+main_class: narrow
+# The poem lives here so it can be fixed without touching the page markup.
+# Keep the line breaks exactly as written. A blank line starts a new verse.
+poem_title: "POEM TITLE"
+poem_credit: "CREDIT"
+poem: |
+  POEM TEXT GOES HERE
+---
+<div class="stack">
+<div class="tag" style="margin-top:6px">Club lore · For the newcomers</div>
+<h1>Why "Beaver Brigade"?</h1>
+<p class="lede">Yes, it's really the name. No, you didn't hear it wrong. Every new member makes the same face, so instead of explaining it again around the fire, here's the official answer, in verse.</p>
+
+<figure class="card plaque">
+  <div class="plaque-mark" aria-hidden="true">✦ Official Brigade Record ✦</div>
+  <h2>{{ page.poem_title }}</h2>
+  <div class="poem">
+  {% assign verses = page.poem | strip | split: "
+
+" %}{% for v in verses %}<p>{{ v | strip | escape | newline_to_br }}</p>{% endfor %}
+  </div>
+  <figcaption>{{ page.poem_credit }}</figcaption>
+</figure>
+
+<div class="card past">
+  <h2>Still have questions?</h2>
+  <p>Ask at the next camp. Somebody will be happy to explain it again, louder, and with hand gestures.</p>
+  <a class="btn alt" href="/">← Back to the clubhouse</a>
+</div>
+</div>
