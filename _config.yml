@@ -1,0 +1,14 @@
+# Jekyll settings for GitHub Pages. GitHub builds the site from main automatically.
+title: Beaver Brigade Offroad
+url: https://beaverbrigadeoffroad.com
+# Event dates in _data/events.yml are read in Arizona time (no daylight saving).
+timezone: America/Phoenix
+# Site look: "ranger" (light, cream paper) or "campfire" (dark).
+look: ranger
+exclude:
+  - README.md
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default

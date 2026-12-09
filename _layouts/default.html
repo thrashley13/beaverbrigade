@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-theme="{{ page.look | default: site.look }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% if page.title %}{{ page.title }} · Beaver Brigade{% else %}Beaver Brigade Offroad{% endif %}</title>
+{% if page.description %}<meta name="description" content="{{ page.description }}">{% endif %}
+<link rel="preload" href="/assets/fonts/zilla-slab-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/alfa-slab-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="icon" href="/assets/img/badge.png">
+<link rel="alternate" type="text/calendar" title="Beaver Brigade events" href="/calendar.ics">
+</head>
+<body class="{{ page.body_class }}">
+{% if page.hero %}
+<header class="hero">
+  <img class="hero-badge" src="/assets/img/badge.png" alt="Beaver Brigade Offroad logo" width="560" height="540">
+  <div class="eyebrow">Trails · Camps · Skills · Shenanigans</div>
+  <h1>Beaver Brigade</h1>
+  <p class="intro">{{ page.intro }}</p>
+  {% include ridgeline.svg %}
+</header>
+{% else %}
+<header class="masthead">
+  <a class="mast-brand" href="/"><img src="/assets/img/badge.png" alt="" width="56" height="54"><span>Beaver Brigade</span></a>
+  {% include ridgeline.svg %}
+</header>
+{% endif %}
+<nav class="sitenav" aria-label="Site">
+  {% assign here = page.url | default: "/" %}
+  <a href="/"{% if here == "/" or here == "/index.html" %} aria-current="page"{% endif %}>Clubhouse</a>
+  <a href="/events/"{% if here contains "/events/" %} aria-current="page"{% endif %}>Calendar</a>
+  <a href="/radio/"{% if here contains "/radio/" %} aria-current="page"{% endif %}>Radio</a>
+  <a href="/artwork/"{% if here contains "/artwork/" %} aria-current="page"{% endif %}>Artwork</a>
+</nav>
+<main class="{{ page.main_class | default: 'wrap' }}">
+{{ content }}
+</main>
+<footer class="sitefoot">
+  <span>Beaver Brigade Offroad</span><span class="dot">✦</span><span>Built for the trail</span>
+</footer>
+{% if page.past_after %}<script>/* Show the "past" wording once the event is over. */if(new Date()>=new Date('{{ page.past_after }}T00:00:00'))document.body.classList.add('is-past');</script>{% endif %}
+</body>
+</html>

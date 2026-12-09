@@ -1,0 +1,27 @@
+---
+layout: null
+permalink: /calendar.ics
+---
+{%- comment -%} Built by GitHub Pages from _data/events.yml. All-day events only. Edit the data file, not this. Dates in YAML are midnight UTC, so "plus: 129600" (36 hours) lands safely on the next calendar day in Arizona time. {%- endcomment -%}{%- assign events = site.data.events | sort: "start" -%}BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Beaver Brigade Offroad//Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Beaver Brigade
+X-WR-CALDESC:Trips\, camps and skills days from beaverbrigadeoffroad.com
+X-WR-TIMEZONE:America/Phoenix
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+{% for e in events %}{% assign last = e.end | default: e.start %}BEGIN:VEVENT
+UID:{{ e.id }}@beaverbrigadeoffroad.com
+DTSTAMP:{{ site.time | date: "%s" | plus: 25200 | date: "%Y%m%dT%H%M%SZ" }}
+DTSTART;VALUE=DATE:{{ e.start | date: "%Y%m%d" }}
+DTEND;VALUE=DATE:{{ last | date: "%s" | plus: 129600 | date: "%Y%m%d" }}
+SUMMARY:{{ e.title | replace: "\", "\\" | replace: ",", "\," | replace: ";", "\;" }}
+{% if e.location %}LOCATION:{{ e.location | replace: "\", "\\" | replace: ",", "\," | replace: ";", "\;" }}
+{% endif %}DESCRIPTION:{% if e.kind %}{{ e.kind | replace: "\", "\\" | replace: ",", "\," | replace: ";", "\;" }}. {% endif %}{% if e.when %}{{ e.when | replace: "\", "\\" | replace: ",", "\," | replace: ";", "\;" }}. {% endif %}{{ e.summary | replace: "\", "\\" | replace: ",", "\," | replace: ";", "\;" }}{% if e.url %}\n{{ site.url }}{{ e.url }}{% endif %}
+{% if e.url %}URL:{{ site.url }}{{ e.url }}
+{% endif %}STATUS:{% if e.status == "cancelled" %}CANCELLED{% elsif e.status == "tentative" %}TENTATIVE{% else %}CONFIRMED{% endif %}
+TRANSP:TRANSPARENT
+END:VEVENT
+{% endfor %}END:VCALENDAR

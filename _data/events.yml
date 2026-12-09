@@ -1,0 +1,62 @@
+# Beaver Brigade event calendar
+# ---------------------------------------------------------------
+# This one file drives the Calendar page, the homepage "On the calendar"
+# list and the subscribable calendar feed (calendar.ics).
+#
+# To add an event, copy the template at the bottom, fill it in and
+# open a pull request (or send the details to Ashley). Order doesn't matter.
+#
+# The repo is PUBLIC. Use a general place name ("Moab, Utah"), never
+# campsite GPS, home addresses, phone numbers or members' full names.
+# Don't post a time or place until it's actually decided.
+#
+# Fields
+#   id:        short-unique-slug (never change it once published; calendar
+#              apps use it to tell events apart)
+#   title:     event name
+#   kind:      Trip, Skills day, Camp, Meetup ... (free text)
+#   start:     first day, YYYY-MM-DD
+#   end:       last day, YYYY-MM-DD (leave out for a one-day event)
+#   when:      optional time note, e.g. "Roll out 7:00 AM" or "Time TBD"
+#   location:  general place, or "TBD"
+#   summary:   one or two sentences
+#   url:       optional link to the event or trip page on this site
+#   status:    optional: "tentative" or "cancelled"
+# ---------------------------------------------------------------
+
+- id: spooky-camp-2026
+  title: Spooky Camp 2026
+  kind: Camp
+  start: 2026-10-09
+  end: 2026-10-11
+  location: Joshua Tree + Big Bear, California
+  summary: Desert night skies in Joshua Tree, then Big Bear backcountry. Archived trip hub.
+  url: /trips/joshua-tree-2026/
+
+- id: recovery-practice-2026-12-12
+  title: Recovery Practice
+  kind: Skills day
+  start: 2026-12-12
+  when: Time on the Facebook group event
+  location: TBD, check the Facebook group event
+  summary: Beginner vehicle recovery field lab. Bring gloves, eye protection and suitable footwear.
+  url: /events/recovery-practice-2026-12-12/
+
+- id: moab-2027
+  title: Moab 2027
+  kind: Trip
+  start: 2027-02-25
+  end: 2027-03-02
+  location: Moab, Utah
+  summary: Plans, route and camp details will be posted once they're locked in.
+
+# Template (copy everything below, remove the # marks)
+# - id: my-event-2027-04-10
+#   title:
+#   kind:
+#   start: 2027-04-10
+#   end:
+#   when:
+#   location:
+#   summary:
+#   url:
