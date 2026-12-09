@@ -169,6 +169,7 @@ a.card:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--shadow)}
 
 /* ---------- Footer ---------- */
 .sitefoot{text-align:center;margin:30px auto 0;padding:20px 20px 34px;max-width:980px;border-top:2px solid var(--line);color:var(--muted);font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.2em}
+.sitefoot .copy{margin-top:8px;font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:none}
 .sitefoot .dot{color:var(--accent);margin:0 10px}
 
 /* ---------- Artwork library ---------- */
