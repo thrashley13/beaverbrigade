@@ -56,7 +56,7 @@ description: Beaver Brigade Offroad trips, camps and skills days. Subscribe to k
   var cards=[].slice.call(up.querySelectorAll('.event'));
   cards.forEach(function(c){
     var end=new Date(c.dataset.end+'T00:00:00');
-    if(end<today){c.classList.add('is-over','past');c.querySelectorAll('.add-ics,.actions a[href*="calendar.google"]').forEach(function(a){a.remove()});past.insertBefore(c,past.firstChild);}
+    if(end<today){c.classList.add('is-over','past');c.querySelectorAll('.add-ics,.actions a[href*="calendar.google"]').forEach(function(a){a.remove()});var ph=c.querySelector('.photos-btn');if(ph){ph.classList.remove('alt');c.querySelectorAll('.actions .btn:not(.photos-btn)').forEach(function(b){b.classList.add('alt')})}past.insertBefore(c,past.firstChild);}
   });
   document.getElementById('past-title').hidden=!past.children.length;
   document.getElementById('none-upcoming').hidden=!!up.children.length;

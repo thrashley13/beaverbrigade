@@ -18,6 +18,7 @@
     </div>
     {% if e.summary %}<p>{{ e.summary }}</p>{% endif %}
     <div class="actions">
+      {%- if e.photos %}<a class="btn alt photos-btn" target="_blank" rel="noopener" href="{{ e.photos }}">📷 Trip photos</a>{% endif %}
       {%- if e.url %}<a class="btn" href="{{ e.url }}">Details</a>{% endif %}
       {%- if e.facebook %}<a class="btn alt" target="_blank" rel="noopener" href="{{ e.facebook }}">Facebook event</a>{% endif %}
       {%- if e.status != 'cancelled' %}
