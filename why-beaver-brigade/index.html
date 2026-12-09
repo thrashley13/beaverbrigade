@@ -4,8 +4,8 @@ description: The poem that explains the Beaver Brigade Offroad name, for everyon
 main_class: narrow
 # The poem lives here so it can be fixed without touching the page markup.
 # Keep the line breaks exactly as written. A blank line starts a new verse.
-poem_title: "How We Got the Name"
-poem_credit: "— Ashley Adams"
+poem_title: "The Beaver Brigade Creed"
+# Optional: add a line like  poem_credit: "— Name"  to credit the author.
 poem: |
   It started one day ‘round a campfire glow,
   Engines cooling, laughter low,
@@ -55,7 +55,7 @@ poem: |
 <div class="stack">
 <div class="tag" style="margin-top:6px">Club lore · For the newcomers</div>
 <h1>Why "Beaver Brigade"?</h1>
-<p class="lede">Yes, it's really the name. No, you didn't hear it wrong. Every new member makes the same face, so instead of explaining it again around the fire, here's the official answer, in verse.</p>
+<p class="lede">Yes, it's really the name. No, you didn't hear it wrong. Every new member makes the same face, so instead of explaining it again around the fire, here's the official answer: the Brigade's origin story and creed, in verse.</p>
 
 <figure class="card plaque">
   <div class="plaque-mark" aria-hidden="true">✦ Official Brigade Record ✦</div>
@@ -66,7 +66,7 @@ poem: |
 " %}{% for v in verses %}<p><span>{{ v | strip | escape | replace: "
 ", "</span><span>" }}</span></p>{% endfor %}
   </div>
-  <figcaption>{{ page.poem_credit }}</figcaption>
+  {% if page.poem_credit %}<figcaption>{{ page.poem_credit }}</figcaption>{% endif %}
 </figure>
 
 <div class="card past">
