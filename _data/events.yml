@@ -44,6 +44,26 @@
   url: /events/recovery-practice-2026-12-12/
   facebook: https://facebook.com/events/s/go-get-stuck-unstuck-recovery-/1448393040585553/
 
+- id: new-year-snow-camping-2027
+  title: New Year Snow Camping
+  kind: Camp
+  start: 2027-01-01
+  end: 2027-01-03
+  location: Heading north until we find snow
+  summary: Ring in the new year in the snow. We point the rigs north and camp wherever the white stuff is.
+  facebook: https://www.facebook.com/events/s/new-year-snow-camping/1764423204654446/
+
+- id: super-bowl-camp-2027
+  title: Super Bowl Camp
+  kind: Camp
+  start: 2027-02-13
+  end: 2027-02-15
+  when: Super Bowl weekend. Sunday night is optional for anyone taking Monday off.
+  location: Likely the Rolls OHV area, Arizona
+  summary: Camp out for Super Bowl weekend. Area not locked in yet.
+  status: tentative
+  facebook: https://www.facebook.com/events/s/save-the-date-super-bowl-in-th/28860156280333178/
+
 - id: moab-2027
   title: Moab 2027
   kind: Trip
@@ -51,6 +71,15 @@
   end: 2027-03-02
   location: Moab, Utah
   summary: Plans, route and camp details will be posted once they're locked in.
+
+- id: overland-expo-west-2027
+  title: Overland Expo West 2027
+  kind: Expo + group camp
+  start: 2027-05-14
+  end: 2027-05-16
+  location: Flagstaff, Arizona
+  summary: Overland Expo West at Fort Tuthill. The group camps near Flagstaff at the spot we used last year; details in the Facebook event.
+  facebook: https://www.facebook.com/events/s/2027-overland-expo/1036301232841091/
 
 # Template (copy everything below, remove the # marks)
 # - id: my-event-2027-04-10

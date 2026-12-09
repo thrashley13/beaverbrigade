@@ -157,6 +157,7 @@ a.card:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--shadow)}
 .mc-ev.mc-runs:not(.mc-cont),.mc-ev.mc-runs.mc-label{overflow:visible;text-overflow:clip;position:relative;z-index:2}
 .mc-grid{overflow:hidden}
 .mc-ev.mc-past{background:var(--muted);color:var(--bg)}
+.mc-ev.mc-tent{background:repeating-linear-gradient(135deg,var(--accent) 0 8px,var(--accent-soft) 8px 11px)}
 .mc-ev.mc-cancel{text-decoration:line-through;opacity:.7}
 .mc-foot{text-align:right;margin-top:10px}
 .linkish{background:none;border:0;padding:0;font:600 15px "Zilla Slab",Georgia,serif;color:var(--accent);text-decoration:underline;text-underline-offset:3px;cursor:pointer}

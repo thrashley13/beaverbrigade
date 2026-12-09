@@ -115,6 +115,7 @@ description: Beaver Brigade Offroad trips, camps and skills days. Subscribe to k
         var a=document.createElement('a');a.href='#'+e.id;a.className='mc-ev';
         if(e.end<todayKey)a.classList.add('mc-past');
         if(e.status==='cancelled')a.classList.add('mc-cancel');
+        if(e.status==='tentative'){a.classList.add('mc-tent');a.title+=' (tentative)'}
         var startsHere=k===e.start||d.getDay()===0;
         if(k!==e.start)a.classList.add('mc-cont');
         if(k!==e.start&&d.getDay()===0)a.classList.add('mc-label');
